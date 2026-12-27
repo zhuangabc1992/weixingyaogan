@@ -1,0 +1,2230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>卫星遥感与 GIS 实用导航 — 免费遥感影像下载、GIS 软件、标准地图与学习资源</title>
+  <meta name="description" content="面向遥感、GIS、测绘与地理信息从业者和学习者的精选导航站，汇集地理空间数据云、Sentinel/Landsat/USGS 遥感影像下载、QGIS/ESA SNAP 软件、自然资源部标准地图、边界提取、坐标系查询与学术资讯。" />
+  <meta name="keywords" content="卫星遥感,遥感影像下载,GIS导航,地理空间数据云,Landsat下载,Sentinel下载,QGIS,标准地图,行政区划边界,天地图,遥感学报,GEE,WebGIS" />
+  <meta property="og:title" content="卫星遥感与 GIS 实用导航 | weixingyaogan.com" />
+  <meta property="og:description" content="精选国内外免费遥感数据源、GIS 工具软件、在线地图与坐标工具、学习社区与学术资源。" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0b6bcb" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1d36'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%2338bdf8' stroke-width='3'/%3E%3Cellipse cx='32' cy='32' rx='24' ry='9' transform='rotate(-28 32 32)' fill='none' stroke='%232dd4bf' stroke-width='3'/%3E%3Ccircle cx='49' cy='20' r='3.5' fill='%2338bdf8'/%3E%3C/svg%3E" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "卫星遥感与 GIS 实用导航",
+    "alternateName": "weixingyaogan.com",
+    "description": "精选国内外卫星遥感数据下载、GIS 软件、在线地图、坐标边界工具与学术资源导航站",
+    "inLanguage": "zh-CN"
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafd;
+      --surface-hover: #f0f6ff;
+      --border: #e2e9f2;
+      --border-strong: #cbd7e6;
+      --text: #0f1d36;
+      --text-secondary: #475872;
+      --text-muted: #6d7f99;
+      --brand: #0b6bcb;
+      --brand-soft: #e8f2fe;
+      --brand-teal: #0d9488;
+      --brand-teal-soft: #e6f7f5;
+      --accent-amber: #d97706;
+      --accent-amber-soft: #fef3c7;
+      --accent-violet: #6366f1;
+      --accent-violet-soft: #eef2ff;
+      --accent-rose: #e11d48;
+      --accent-rose-soft: #ffe4e6;
+      --shadow-sm: 0 1px 2px rgba(15, 29, 54, 0.04), 0 1px 3px rgba(15, 29, 54, 0.03);
+      --shadow-md: 0 8px 24px -8px rgba(15, 29, 54, 0.12);
+      --hero-grad: linear-gradient(155deg, #0d1b33 0%, #122a4f 52%, #0f3b5e 100%);
+      --hero-text: #f8fbff;
+      --hero-muted: #b7cae3;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0a1220;
+      --surface: #111c30;
+      --surface-subtle: #16243c;
+      --surface-hover: #1a2c4a;
+      --border: #1f314f;
+      --border-strong: #2e466d;
+      --text: #edf4ff;
+      --text-secondary: #a9bcd6;
+      --text-muted: #7b90ad;
+      --brand: #38bdf8;
+      --brand-soft: rgba(56, 189, 248, 0.14);
+      --brand-teal: #2dd4bf;
+      --brand-teal-soft: rgba(45, 212, 191, 0.13);
+      --accent-amber: #fbbf24;
+      --accent-amber-soft: rgba(251, 191, 36, 0.14);
+      --accent-violet: #818cf8;
+      --accent-violet-soft: rgba(129, 140, 248, 0.15);
+      --accent-rose: #fb7185;
+      --accent-rose-soft: rgba(251, 113, 133, 0.15);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 12px 28px -8px rgba(0, 0, 0, 0.45);
+      --hero-grad: linear-gradient(155deg, #07101f 0%, #0c1d38 55%, #0c2b45 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    .container {
+      width: min(1200px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    /* Hero Header */
+    .hero {
+      position: relative;
+      background: var(--hero-grad);
+      color: var(--hero-text);
+      padding: 24px 0 38px;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(148, 197, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 197, 255, 0.06) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: radial-gradient(ellipse at 70% 30%, #000 15%, transparent 75%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 460px;
+      height: 460px;
+      right: -120px;
+      top: -180px;
+      border-radius: 50%;
+      border: 1px solid rgba(56, 189, 248, 0.16);
+      box-shadow:
+        0 0 0 48px rgba(56, 189, 248, 0.05),
+        0 0 0 96px rgba(45, 212, 191, 0.04);
+      pointer-events: none;
+    }
+
+    .topbar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(148, 210, 255, 0.22);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-domain {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: #8cd4ff;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #eef6ff;
+      font-size: 0.84rem;
+      padding: 7px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .hero-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      color: #9de3ff;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero-badge .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #2dd4bf;
+      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.22);
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.55rem, 3.1vw, 2.25rem);
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      font-weight: 800;
+    }
+
+    .hero-sub {
+      margin: 0 0 22px;
+      color: var(--hero-muted);
+      font-size: 0.96rem;
+    }
+
+    /* Search Box */
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: #ffffff;
+      border-radius: 13px;
+      padding: 6px 8px 6px 16px;
+      box-shadow: 0 14px 32px -10px rgba(2, 12, 28, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .search-icon {
+      color: #64748b;
+      flex-shrink: 0;
+      margin-right: 10px;
+    }
+
+    .search-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: #0f172a;
+      font-size: 0.98rem;
+      padding: 9px 6px 9px 0;
+      min-width: 0;
+    }
+
+    .search-input::placeholder {
+      color: #94a3b8;
+    }
+
+    .search-kbd {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: #64748b;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 3px 7px;
+      margin-right: 6px;
+    }
+
+    .search-clear {
+      display: none;
+      border: none;
+      background: #f1f5f9;
+      color: #475569;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      margin-right: 6px;
+    }
+
+    .search-clear.visible {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .search-clear:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .quick-keywords {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 13px;
+      font-size: 0.82rem;
+      color: var(--hero-muted);
+    }
+
+    .kw-chip {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #dbeafe;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .kw-chip:hover {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #ffffff;
+    }
+
+    /* Sticky Navigation Tabs */
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+      margin-bottom: 22px;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .category-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 7px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .tab-btn.active {
+      background: var(--brand);
+      color: #ffffff;
+      border-color: var(--brand);
+      box-shadow: 0 4px 12px -4px rgba(11, 107, 203, 0.45);
+    }
+
+    [data-theme="dark"] .tab-btn.active {
+      color: #061221;
+    }
+
+    .tab-count {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(15, 29, 54, 0.07);
+      color: var(--text-muted);
+    }
+
+    .tab-btn.active .tab-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: inherit;
+    }
+
+    [data-theme="dark"] .tab-btn.active .tab-count {
+      background: rgba(6, 18, 33, 0.18);
+    }
+
+    .filter-meta {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Quick Scenario Guide */
+    .guide-section {
+      margin-bottom: 28px;
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .guide-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .guide-card:hover {
+      border-color: var(--brand);
+      transform: translateY(-1px);
+    }
+
+    .guide-kicker {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--brand-teal);
+      margin-bottom: 4px;
+      letter-spacing: 0.02em;
+    }
+
+    .guide-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      margin: 0 0 6px;
+      color: var(--text);
+    }
+
+    .guide-desc {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .guide-desc a {
+      color: var(--brand);
+      font-weight: 600;
+    }
+
+    .guide-desc a:hover {
+      text-decoration: underline;
+    }
+
+    /* Directory Section */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 26px 0 14px;
+    }
+
+    .section-title {
+      font-size: 1.12rem;
+      font-weight: 750;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .section-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      background: var(--brand);
+      display: inline-block;
+    }
+
+    .section-note {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .site-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 16px 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+    }
+
+    .site-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+      background: var(--surface-hover);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+    }
+
+    .site-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .site-headings {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .site-name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .site-name {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .site-en {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .star-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .star-btn:hover {
+      background: var(--surface-subtle);
+      border-color: var(--border);
+      color: var(--accent-amber);
+    }
+
+    .star-btn.starred {
+      color: var(--accent-amber);
+      background: var(--accent-amber-soft);
+    }
+
+    .site-desc {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .site-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .tag.free {
+      background: var(--brand-teal-soft);
+      color: var(--brand-teal);
+      border-color: transparent;
+    }
+
+    .tag.cn {
+      background: var(--brand-soft);
+      color: var(--brand);
+      border-color: transparent;
+    }
+
+    .tag.pro {
+      background: var(--accent-violet-soft);
+      color: var(--accent-violet);
+      border-color: transparent;
+    }
+
+    .tag.note {
+      background: var(--accent-amber-soft);
+      color: var(--accent-amber);
+      border-color: transparent;
+    }
+
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      margin-top: 2px;
+    }
+
+    .site-domain {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      padding: 4px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    .open-link {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--brand);
+      font-size: 0.77rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+
+    .open-link:hover {
+      background: var(--brand);
+      color: #ffffff;
+      border-color: var(--brand);
+    }
+
+    [data-theme="dark"] .open-link:hover {
+      color: #061221;
+    }
+
+    /* Empty State */
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      margin: 20px 0;
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    .empty-state h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+    }
+
+    .empty-state p {
+      margin: 0 0 16px;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .primary-btn {
+      appearance: none;
+      border: none;
+      background: var(--brand);
+      color: #ffffff;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    [data-theme="dark"] .primary-btn {
+      color: #061221;
+    }
+
+    /* Tip Banner */
+    .tip-banner {
+      margin: 36px 0 28px;
+      padding: 18px 20px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .tip-text h3 {
+      margin: 0 0 4px;
+      font-size: 0.98rem;
+    }
+
+    .tip-text p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .btn-outline {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 36px;
+      color: var(--text-muted);
+      font-size: 0.83rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 17, 32, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: min(440px, 100%);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal h3 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+    }
+
+    .modal p {
+      margin: 0 0 14px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .modal-field {
+      margin-bottom: 12px;
+    }
+
+    .modal-field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text-secondary);
+    }
+
+    .modal-field input,
+    .modal-field textarea {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .modal-field input:focus,
+    .modal-field textarea:focus {
+      border-color: var(--brand);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      transform: translateX(-50%) translateY(16px);
+      background: #0f1d36;
+      color: #f8fbff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 120;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .guide-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .container {
+        width: calc(100% - 24px);
+      }
+      .hero {
+        padding: 18px 0 28px;
+      }
+      .topbar {
+        gap: 8px;
+        margin-bottom: 20px;
+      }
+      .brand {
+        gap: 8px;
+      }
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+      }
+      .brand-title {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+        font-size: 0.95rem;
+      }
+      .brand-domain {
+        font-size: 0.68rem;
+        padding: 1px 7px;
+      }
+      .top-actions {
+        gap: 6px;
+      }
+      .hero-btn {
+        padding: 6px 9px;
+        font-size: 0.78rem;
+      }
+      .search-kbd {
+        display: none;
+      }
+      .guide-grid,
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .category-tabs {
+        gap: 4px;
+      }
+      .tab-btn {
+        font-size: 0.82rem;
+        padding: 6px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="topbar">
+        <a href="./" class="brand" aria-label="卫星遥感导航首页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="5.5" stroke="#38bdf8" stroke-width="1.8" />
+              <ellipse cx="12" cy="12" rx="10" ry="3.8" transform="rotate(-28 12 12)" stroke="#2dd4bf" stroke-width="1.8" />
+              <circle cx="19.6" cy="7.2" r="1.6" fill="#38bdf8" />
+            </svg>
+          </span>
+          <span class="brand-title">
+            <span>卫星遥感导航</span>
+            <span class="brand-domain">weixingyaogan.com</span>
+          </span>
+        </a>
+        <div class="top-actions">
+          <button class="hero-btn" id="favQuickBtn" type="button" title="只看我的收藏">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+            <span>我的常用</span>
+          </button>
+          <button class="hero-btn" id="themeToggle" type="button" title="切换深浅主题" aria-label="切换深浅主题">
+            <svg id="themeIconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <span id="themeLabel">深色</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          <span>持续维护 · 国内外精选公开资源 · 免费访问</span>
+        </div>
+        <h1>卫星遥感 / GIS 实用导航站</h1>
+        <p class="hero-sub">精选免费遥感影像下载、国产与国际卫星数据平台、GIS 开源软件、标准地图与边界坐标工具、云端计算及学术社区。</p>
+
+        <div class="search-wrap">
+          <svg class="search-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input
+            id="searchInput"
+            class="search-input"
+            type="search"
+            placeholder="搜索资源名称、卫星或关键词，如 Landsat、Sentinel、高分、QGIS、标准地图、DEM、边界…"
+            autocomplete="off"
+            aria-label="搜索遥感与 GIS 资源"
+          />
+          <button id="searchClear" class="search-clear" type="button">清空</button>
+          <span class="search-kbd" title="按 / 键快速搜索">/</span>
+        </div>
+
+        <div class="quick-keywords" aria-label="热门检索词">
+          <span>常用直达：</span>
+          <button class="kw-chip" type="button" data-kw="免费">免费数据</button>
+          <button class="kw-chip" type="button" data-kw="国内高速">国内直连</button>
+          <button class="kw-chip" type="button" data-kw="Landsat">Landsat</button>
+          <button class="kw-chip" type="button" data-kw="Sentinel">Sentinel</button>
+          <button class="kw-chip" type="button" data-kw="QGIS">QGIS</button>
+          <button class="kw-chip" type="button" data-kw="标准地图">标准地图</button>
+          <button class="kw-chip" type="button" data-kw="边界">行政边界</button>
+          <button class="kw-chip" type="button" data-kw="GEE">GEE 云平台</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-bar" aria-label="资源分类筛选">
+    <div class="container nav-inner">
+      <div class="category-tabs" id="categoryTabs" role="tablist"></div>
+      <div class="filter-meta">
+        <span id="resultCount">正在加载…</span>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Quick Scenario Guide -->
+    <section class="guide-section" id="guideSection" aria-label="常见场景速查">
+      <div class="guide-grid">
+        <article class="guide-card">
+          <div class="guide-kicker">论文与报告制图</div>
+          <h2 class="guide-title">合规标准地图去哪下？</h2>
+          <p class="guide-desc">涉及中国地图的论文与报告，优先使用 <a href="http://bzdt.ch.mnr.gov.cn/" target="_blank" rel="noopener noreferrer">自然资源部标准地图服务</a> 并标注审图号。</p>
+        </article>
+        <article class="guide-card">
+          <div class="guide-kicker">国内高速免翻墙</div>
+          <h2 class="guide-title">快速下载 Landsat / MODIS</h2>
+          <p class="guide-desc">国内首选 <a href="https://www.gscloud.cn/" target="_blank" rel="noopener noreferrer">地理空间数据云</a>，另有资源卫星中心与风云卫星平台提供国产高分及气象遥感数据。</p>
+        </article>
+        <article class="guide-card">
+          <div class="guide-kicker">欧空局雷达与光学</div>
+          <h2 class="guide-title">Sentinel-1 / Sentinel-2 下载</h2>
+          <p class="guide-desc">官方新入口为 <a href="https://dataspace.copernicus.eu/" target="_blank" rel="noopener noreferrer">Copernicus Data Space</a>，配套处理工具推荐使用 ESA SNAP。</p>
+        </article>
+        <article class="guide-card">
+          <div class="guide-kicker">矢量边界与坐标系</div>
+          <h2 class="guide-title">省市县边界 &amp; EPSG 查询</h2>
+          <p class="guide-desc">日常做可视化底图可用 <a href="https://datav.aliyun.com/portal/school/atlas/area_selector" target="_blank" rel="noopener noreferrer">DataV 边界提取</a>，投影与坐标系代码查 <a href="https://epsg.io/" target="_blank" rel="noopener noreferrer">EPSG.io</a>。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Directory Content -->
+    <div id="directoryRoot"></div>
+
+    <div class="empty-state" id="emptyState">
+      <h3 id="emptyTitle">没有找到匹配的资源</h3>
+      <p id="emptyDesc">试试更简短的关键词（如「遥感」「DEM」「地图」），或者切换其他分类。</p>
+      <button class="primary-btn" id="resetFilterBtn" type="button">查看全部资源</button>
+    </div>
+
+    <!-- Bottom Tip -->
+    <section class="tip-banner" aria-label="推荐与收藏">
+      <div class="tip-text">
+        <h3>让日常查遥感数据更省时间</h3>
+        <p>点击任意卡片右上角的星标 <strong>☆</strong> 即可加入「我的常用」，收藏保存在你的本地浏览器，无需登录。按 <strong>Ctrl / Cmd + D</strong> 可将本页加入书签。</p>
+      </div>
+      <button class="btn-outline" id="openSuggestBtn" type="button">推荐优质站点</button>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© <span id="currentYear"></span> 卫星遥感导航 · weixingyaogan.com · 精选国内外公开遥感与 GIS 资源</div>
+      <div>所有外部链接均指向对应官方网站，仅供学习与科研参考</div>
+    </div>
+  </footer>
+
+  <!-- Suggest Modal -->
+  <div class="modal-backdrop" id="suggestModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <h3 id="modalTitle">推荐优质遥感 / GIS 站点</h3>
+      <p>如果你有常用但未收录的数据平台、开源工具或学习社区，可填写后复制推荐内容发送给我们补充收录。</p>
+      <div class="modal-field">
+        <label for="suggestName">站点名称</label>
+        <input id="suggestName" type="text" placeholder="例如：某某开源遥感工具箱" />
+      </div>
+      <div class="modal-field">
+        <label for="suggestUrl">网站地址</label>
+        <input id="suggestUrl" type="url" placeholder="https://example.com" />
+      </div>
+      <div class="modal-field">
+        <label for="suggestReason">推荐理由 / 适合做什么</label>
+        <textarea id="suggestReason" rows="3" placeholder="一句话说明核心功能和适用场景"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-outline" id="closeSuggestBtn" type="button">取消</button>
+        <button class="primary-btn" id="submitSuggestBtn" type="button">复制推荐信息</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // ============================================================
+    // 站点数据维护区：新增或修改网站只需编辑下面的 SITES 数组即可
+    // ============================================================
+    const CATEGORIES = [
+      { id: "all", name: "全部资源", note: "按领域整理的常用网站与工具" },
+      { id: "data", name: "卫星数据源", note: "国内外权威免费及公开卫星影像下载平台" },
+      { id: "map", name: "地图与坐标", note: "标准地图、底图、行政边界与在线矢量工具" },
+      { id: "software", name: "GIS 与遥感软件", note: "开源与商业桌面端影像处理及制图工具" },
+      { id: "dev", name: "GEE 与开发", note: "云端遥感计算、Python 空间分析与 WebGIS" },
+      { id: "learn", name: "学术与资讯", note: "核心期刊、问答社区、教程与行业动态" },
+      { id: "fav", name: "我的常用", note: "本地浏览器收藏的快捷入口" }
+    ];
+
+    const SITES = [
+      // 1. 卫星数据源
+      {
+        id: "gscloud",
+        category: "data",
+        name: "地理空间数据云",
+        en: "GSCloud · 中科院",
+        url: "https://www.gscloud.cn/",
+        badge: "GS",
+        color: "blue",
+        desc: "国内最常用的免费遥感数据镜像站之一，高速检索下载 Landsat、MODIS、DEM 高程及高分等公开数据。",
+        tags: [
+          { text: "免费", type: "free" },
+          { text: "国内高速", type: "cn" },
+          { text: "Landsat / MODIS", type: "" }
+        ],
+        keywords: "landsat modis dem 高程 免费 下载 国内 中科院 遥感影像 卫星"
+      },
+      {
+        id: "copernicus",
+        category: "data",
+        name: "Copernicus Data Space",
+        en: "ESA · 欧空局官方",
+        url: "https://dataspace.copernicus.eu/",
+        badge: "ESA",
+        color: "teal",
+        desc: "欧空局官方新一代对地观测数据平台，免费下载 Sentinel-1 雷达、Sentinel-2 光学等高精度卫星影像。",
+        tags: [
+          { text: "免费", type: "free" },
+          { text: "Sentinel 官方", type: "pro" },
+          { text: "需注册", type: "note" }
+        ],
+        keywords: "sentinel 哨兵 sar 雷达 光学 欧空局 esa 遥感影像 免费下载"
+      },
+      {
+        id: "usgs",
+        category: "data",
+        name: "USGS EarthExplorer",
+        en: "美国地质调查局",
+        url: "https://earthexplorer.usgs.gov/",
+        badge: "US",
+        color: "indigo",
+        desc: "全球最权威的历史遥感影像库，提供完整的 Landsat 长时序历史档案、Sentinel 及航空摄影数据。",
+        tags: [
+          { text: "免费", type: "free" },
+          { text: "长时序 Landsat", type: "" },
+          { text: "国际平台", type: "" }
+        ],
+        keywords: "landsat usgs 美国 历史影像 长时序 遥感下载 sentinel"
+      },
+      {
+        id: "cresda",
+        category: "data",
+        name: "中国资源卫星应用中心",
+        en: "CRESDA · 陆地观测卫星",
+        url: "https://data.cresda.cn/",
+        badge: "高分",
+        color: "blue",
+        desc: "国家级陆地观测卫星数据服务平台，提供高分系列、资源系列（ZY-3）、中巴地球资源卫星等国产影像检索与订购。",
+        tags: [
+          { text: "国产高分", type: "cn" },
+          { text: "资源卫星", type: "" },
+          { text: "需审核", type: "note" }
+        ],
+        keywords: "高分 资源卫星 国产遥感 cresda 陆地观测 光学 sar"
+      },
+      {
+        id: "nsmc",
+        category: "data",
+        name: "风云卫星遥感数据服务网",
+        en: "NSMC · 国家卫星气象中心",
+        url: "https://data.nsmc.org.cn/",
+        badge: "风云",
+        color: "teal",
+        desc: "提供我国风云系列气象卫星 1 级及大气、陆表、海洋、云图等多种遥感产品免费下载。",
+        tags: [
+          { text: "免费", type: "free" },
+          { text: "国内高速", type: "cn" },
+          { text: "气象卫星", type: "" }
+        ],
+        keywords: "风云 气象卫星 云图 台风 气候 nsmc 免费下载"
+      },
+      {
+        id: "geodata",
+        category: "data",
+        name: "国家地球系统科学数据中心",
+        en: "Geodata.cn",
+        url: "https://www.geodata.cn/",
+        badge: "地科",
+        color: "indigo",
+        desc: "国内综合性地球科学数据共享门户，涵盖遥感、生态、气象、灾害、土地利用等多领域专题数据集。",
+        tags: [
+          { text: "国内权威", type: "cn" },
+          { text: "多学科专题", type: "" },
+          { text: "需注册", type: "" }
+        ],
+        keywords: "地球系统科学 数据共享 中科院 geodata 专题数据 生态 土地利用"
+      },
+      {
+        id: "sasclouds",
+        category: "data",
+        name: "自然资源卫星遥感云平台",
+        en: "SASClouds",
+        url: "http://sasclouds.com/chinese/normal/",
+        badge: "自资",
+        color: "blue",
+        desc: "面向自然资源监测的国产卫星云服务平台，汇集资源、高分、北京二号等多源遥感数据检索与展示。",
+        tags: [
+          { text: "国内直连", type: "cn" },
+          { text: "多源国产星", type: "" }
+        ],
+        keywords: "自然资源 卫星遥感云 国产卫星 高分 资源三号 影像查询"
+      },
+      {
+        id: "nasa-earthdata",
+        category: "data",
+        name: "NASA Earthdata Search",
+        en: "NASA · 美国航空航天局",
+        url: "https://search.earthdata.nasa.gov/",
+        badge: "NASA",
+        color: "sky",
+        desc: "NASA 对地观测数据统一检索门户，涵盖 MODIS、VIIRS、SMAP、DEM 及全球大气海洋科学产品。",
+        tags: [
+          { text: "免费", type: "free" },
+          { text: "科学数据集", type: "" },
+          { text: "国际平台", type: "" }
+        ],
+        keywords: "nasa modis viirs 海洋 大气 科学数据 免费下载"
+      },
+      {
+        id: "cpeos",
+        category: "data",
+        name: "高分辨率对地观测系统",
+        en: "高分专项网络平台",
+        url: "https://grid.cpeos.org.cn/",
+        badge: "高分网",
+        color: "indigo",
+        desc: "高分辨率对地观测系统数据与应用入口，可检索高分系列卫星影像及相关行业应用成果。",
+        tags: [
+          { text: "高分专项", type: "cn" },
+          { text: "行业应用", type: "" }
+        ],
+        keywords: "高分专项 高分辨率 cpeos 卫星影像 国产"
+      },
+      {
+        id: "planetary",
+        category: "data",
+        name: "Microsoft Planetary Computer",
+        en: "微软行星计算机",
+        url: "https://planetarycomputer.microsoft.com/",
+        badge: "MPC",
+        color: "teal",
+        desc: "免费开放的全球环境监测与遥感数据平台，原生支持 STAC 标准，适合云端批量读取 Sentinel、Landsat、DEM。",
+        tags: [
+          { text: "免费", type: "free" },
+          { text: "云端直读", type: "pro" },
+          { text: "STAC", type: "" }
+        ],
+        keywords: "微软 planetary computer 云端 遥感 stac sentinel landsat python"
+      },
+      {
+        id: "opentopo",
+        category: "data",
+        name: "OpenTopography",
+        en: "全球高程与点云门户",
+        url: "https://portal.opentopography.org/",
+        badge: "DEM",
+        color: "amber",
+        desc: "汇集全球公开高分辨率 DEM（SRTM、AW3D、Copernicus DEM）及机载激光雷达 LiDAR 点云数据。",
+        tags: [
+          { text: "免费", type: "free" },
+          { text: "DEM / LiDAR", type: "" }
+        ],
+        keywords: "dem 高程 srtm lidar 点云 地形 高程数据 opentopography"
+      },
+
+      // 2. 地图与坐标
+      {
+        id: "tianditu",
+        category: "map",
+        name: "天地图",
+        en: "国家地理信息公共服务平台",
+        url: "https://www.tianditu.gov.cn/",
+        badge: "天地图",
+        color: "blue",
+        desc: "自然资源部主导建设的国家级地理信息服务门户，提供权威矢量底图、影像底图、地形晕渲及标准成果目录。",
+        tags: [
+          { text: "官方权威", type: "cn" },
+          { text: "底图 / API", type: "" }
+        ],
+        keywords: "天地图 影像底图 矢量底图 api 国界 省界 官方"
+      },
+      {
+        id: "bzdt",
+        category: "map",
+        name: "标准地图服务系统",
+        en: "自然资源部官方",
+        url: "http://bzdt.ch.mnr.gov.cn/",
+        badge: "审图",
+        color: "amber",
+        desc: "论文、报告与公开展示必备！免费下载带审图号的中国地图、世界地图及专题标准地图，规避问题地图风险。",
+        tags: [
+          { text: "免费", type: "free" },
+          { text: "论文必备", type: "note" },
+          { text: "带审图号", type: "cn" }
+        ],
+        keywords: "标准地图 审图号 中国地图 世界地图 论文 自然资源部 合规"
+      },
+      {
+        id: "datav",
+        category: "map",
+        name: "DataV 行政区划边界提取",
+        en: "DataV.GeoAtlas",
+        url: "https://datav.aliyun.com/portal/school/atlas/area_selector",
+        badge: "边界",
+        color: "teal",
+        desc: "在线点选下载中国省、市、区县及世界国家 GeoJSON 边界坐标，做数据可视化和 GIS 叠图非常高效。",
+        tags: [
+          { text: "免登录", type: "free" },
+          { text: "GeoJSON", type: "pro" },
+          { text: "国内高速", type: "cn" }
+        ],
+        keywords: "行政边界 省市县 边界下载 geojson shp 矢量边界 datav 高德"
+      },
+      {
+        id: "osm",
+        category: "map",
+        name: "OpenStreetMap",
+        en: "开源全球协作地图",
+        url: "https://www.openstreetmap.org/",
+        badge: "OSM",
+        color: "teal",
+        desc: "全球最大的开源地理地图项目，可查询并免费获取道路、水系、建筑、兴趣点等全球矢量地理要素。",
+        tags: [
+          { text: "开源免费", type: "free" },
+          { text: "全球矢量", type: "" }
+        ],
+        keywords: "osm openstreetmap 开源地图 道路 poi 水系 矢量数据"
+      },
+      {
+        id: "epsg",
+        category: "map",
+        name: "EPSG.io 坐标系查询",
+        en: "Spatial Reference Registry",
+        url: "https://epsg.io/",
+        badge: "EPSG",
+        color: "indigo",
+        desc: "最全面的坐标参考系（CRS / EPSG 代码）速查网站，一键查看 WGS84、CGCS2000、墨卡托等投影参数与 PROJ 语句。",
+        tags: [
+          { text: "免登录", type: "free" },
+          { text: "投影坐标", type: "pro" }
+        ],
+        keywords: "坐标系 投影 epsg wgs84 cgcs2000 2000 经纬度 proj 转换"
+      },
+      {
+        id: "geojson-io",
+        category: "map",
+        name: "GeoJSON.io",
+        en: "在线矢量预览与编辑",
+        url: "https://geojson.io/",
+        badge: "GEO",
+        color: "sky",
+        desc: "浏览器内直接打开、绘制、校验并转换 GeoJSON / TopoJSON / KML 矢量文件，轻量好用。",
+        tags: [
+          { text: "免安装", type: "free" },
+          { text: "在线工具", type: "" }
+        ],
+        keywords: "geojson 在线预览 编辑 kml wkt 转换 矢量"
+      },
+      {
+        id: "mapshaper",
+        category: "map",
+        name: "Mapshaper",
+        en: "在线地图简化与转换",
+        url: "https://mapshaper.org/",
+        badge: "MP",
+        color: "amber",
+        desc: "无需安装 GIS 软件即可在浏览器中裁剪、简化拓扑、转换 Shapefile / GeoJSON / TopoJSON 数据格式。",
+        tags: [
+          { text: "免安装", type: "free" },
+          { text: "格式转换", type: "" }
+        ],
+        keywords: "mapshaper shp shapefile 简化 拓扑 转换 geojson 压缩"
+      },
+      {
+        id: "overpass",
+        category: "map",
+        name: "Overpass Turbo",
+        en: "OSM 要素在线提取",
+        url: "https://overpass-turbo.eu/",
+        badge: "OVP",
+        color: "teal",
+        desc: "通过查询语法按区域和标签直接从 OpenStreetMap 导出道路、河流、学校、医院等矢量数据。",
+        tags: [
+          { text: "免费", type: "free" },
+          { text: "OSM 提取", type: "" }
+        ],
+        keywords: "overpass osm 道路 水系 提取 矢量导出 geojson kml"
+      },
+
+      // 3. GIS 与遥感软件
+      {
+        id: "qgis",
+        category: "software",
+        name: "QGIS",
+        en: "开源桌面 GIS 标杆",
+        url: "https://qgis.org/",
+        badge: "QGIS",
+        color: "teal",
+        desc: "全球最受欢迎的免费开源桌面 GIS 软件，支持矢量制图、栅格分析、影像配准、PyQGIS 自动化与海量插件。",
+        tags: [
+          { text: "完全开源", type: "free" },
+          { text: "跨平台", type: "pro" },
+          { text: "中文界面", type: "cn" }
+        ],
+        keywords: "qgis 开源 gis 软件 免费下载 制图 遥感 插件 桌面端"
+      },
+      {
+        id: "qgis-plugins",
+        category: "software",
+        name: "QGIS 官方插件库",
+        en: "plugins.qgis.org",
+        url: "https://plugins.qgis.org/",
+        badge: "插件",
+        color: "teal",
+        desc: "检索和浏览数千款 QGIS 社区插件，涵盖在线天地图/高德底图、遥感分类、地图制图及批处理工具。",
+        tags: [
+          { text: "免费", type: "free" },
+          { text: "QGIS 生态", type: "" }
+        ],
+        keywords: "qgis 插件 plugin 下载 quickmapservices 天地图 底图"
+      },
+      {
+        id: "snap",
+        category: "software",
+        name: "ESA SNAP",
+        en: "欧空局遥感工具箱",
+        url: "https://step.esa.int/main/toolboxes/snap/",
+        badge: "SNAP",
+        color: "blue",
+        desc: "欧空局官方免费开源遥感处理平台，擅长 Sentinel-1 SAR 雷达预处理与 Sentinel-2 光学影像分析。",
+        tags: [
+          { text: "官方免费", type: "free" },
+          { text: "雷达 / 光学", type: "pro" }
+        ],
+        keywords: "snap esa sentinel sar 雷达 光学 遥感处理软件 开源"
+      },
+      {
+        id: "esri",
+        category: "software",
+        name: "ArcGIS / Esri",
+        en: "商业 GIS 行业标准",
+        url: "https://www.esri.com/",
+        badge: "Esri",
+        color: "blue",
+        desc: "ArcGIS Pro、ArcGIS Online 及空间分析工具官方站点，可查阅产品文档、案例与技术白皮书。",
+        tags: [
+          { text: "行业标准", type: "pro" },
+          { text: "商业软件", type: "" }
+        ],
+        keywords: "arcgis arcgis pro esri gis 桌面 制图 空间分析"
+      },
+      {
+        id: "envi",
+        category: "software",
+        name: "ENVI",
+        en: "专业遥感图像处理平台",
+        url: "https://www.nv5geospatialsoftware.com/Products/ENVI",
+        badge: "ENVI",
+        color: "indigo",
+        desc: "科研与遥感行业常用的专业影像处理软件，覆盖高光谱分析、大气校正、地物分类与变化检测。",
+        tags: [
+          { text: "专业遥感", type: "pro" },
+          { text: "高光谱分析", type: "" }
+        ],
+        keywords: "envi 遥感 图像处理 监督分类 非监督分类 高光谱 flaash"
+      },
+      {
+        id: "saga",
+        category: "software",
+        name: "SAGA GIS",
+        en: "开源自动地学分析",
+        url: "https://saga-gis.sourceforge.io/",
+        badge: "SAGA",
+        color: "amber",
+        desc: "免费开源的地学空间分析软件，在地形水文分析、地貌形态学及栅格图像处理方面算法极为丰富。",
+        tags: [
+          { text: "开源免费", type: "free" },
+          { text: "地形水文", type: "" }
+        ],
+        keywords: "saga gis dem 水文 地形 地貌 开源软件"
+      },
+      {
+        id: "grass",
+        category: "software",
+        name: "GRASS GIS",
+        en: "经典开源地理信息系统",
+        url: "https://grass.osgeo.org/",
+        badge: "GRS",
+        color: "teal",
+        desc: "历史最悠久的开源 GIS 引擎之一，擅长栅格/矢量计算、遥感影像处理与地统计建模，可与 QGIS 深度集成。",
+        tags: [
+          { text: "开源免费", type: "free" },
+          { text: "空间建模", type: "" }
+        ],
+        keywords: "grass gis 开源 栅格 矢量 地统计 空间分析"
+      },
+      {
+        id: "google-earth-pro",
+        category: "software",
+        name: "Google Earth Pro",
+        en: "桌面三维地球影像",
+        url: "https://www.google.com/earth/about/versions/",
+        badge: "GE",
+        color: "sky",
+        desc: "免费桌面版三维地球浏览工具，适合快速查看历史高清卫星影像、绘制 KML 范围及实景漫游。",
+        tags: [
+          { text: "免费使用", type: "free" },
+          { text: "历史影像", type: "" }
+        ],
+        keywords: "google earth 谷歌地球 历史影像 kml 三维 街景"
+      },
+
+      // 4. GEE 与开发
+      {
+        id: "gee",
+        category: "dev",
+        name: "Google Earth Engine",
+        en: "GEE 云端遥感云平台",
+        url: "https://earthengine.google.com/",
+        badge: "GEE",
+        color: "blue",
+        desc: "目前最主流的云端地理空间分析平台，无需本地下载海量影像即可在线完成几十年尺度的全球遥感计算。",
+        tags: [
+          { text: "科研免费", type: "free" },
+          { text: "云端计算", type: "pro" }
+        ],
+        keywords: "gee google earth engine 云计算 遥感 批量 导出 分类"
+      },
+      {
+        id: "gee-editor",
+        category: "dev",
+        name: "GEE Code Editor",
+        en: "在线代码编辑器",
+        url: "https://code.earthengine.google.com/",
+        badge: "JS",
+        color: "blue",
+        desc: "GEE 官方浏览器端 IDE，内置海量公开数据集目录、JavaScript/Python 在线调试与地图即时预览。",
+        tags: [
+          { text: "在线 IDE", type: "pro" },
+          { text: "免配置", type: "" }
+        ],
+        keywords: "gee code editor javascript python 在线编程 遥感开发"
+      },
+      {
+        id: "gee-docs",
+        category: "dev",
+        name: "GEE 官方开发文档",
+        en: "developers.google.com",
+        url: "https://developers.google.com/earth-engine",
+        badge: "DOC",
+        color: "indigo",
+        desc: "权威的 Earth Engine API 参考手册、算法示例与数据集说明，写遥感自动化脚本必备。",
+        tags: [
+          { text: "官方文档", type: "" },
+          { text: "API 手册", type: "pro" }
+        ],
+        keywords: "gee 文档 api tutorial 教程 earth engine"
+      },
+      {
+        id: "geopandas",
+        category: "dev",
+        name: "GeoPandas",
+        en: "Python 地理空间分析库",
+        url: "https://geopandas.org/",
+        badge: "PY",
+        color: "teal",
+        desc: "Python 生态最常用的矢量数据处理库，结合 Rasterio、Xarray、GDAL 可搭建高效的遥感与 GIS 数据管线。",
+        tags: [
+          { text: "开源免费", type: "free" },
+          { text: "Python", type: "pro" }
+        ],
+        keywords: "python geopandas gdal rasterio xarray 空间分析 编程"
+      },
+      {
+        id: "stac-index",
+        category: "dev",
+        name: "STAC Index",
+        en: "时空资产目录生态",
+        url: "https://stacindex.org/",
+        badge: "STAC",
+        color: "sky",
+        desc: "汇总全球公开 STAC 遥感数据目录与开源工具，适合用代码统一检索 Sentinel、Landsat 等云端数据集。",
+        tags: [
+          { text: "开放标准", type: "pro" },
+          { text: "数据检索", type: "" }
+        ],
+        keywords: "stac catalog 遥感 api 目录 python 数据检索"
+      },
+      {
+        id: "leaflet",
+        category: "dev",
+        name: "Leaflet",
+        en: "轻量开源 WebGIS 库",
+        url: "https://leafletjs.com/",
+        badge: "WEB",
+        color: "teal",
+        desc: "轻量、上手极快的开源交互式地图 JavaScript 库，适合在个人网页或数据看板上快速嵌入地图。",
+        tags: [
+          { text: "开源免费", type: "free" },
+          { text: "WebGIS", type: "pro" }
+        ],
+        keywords: "leaflet webgis 前端 地图 js html 交互地图"
+      },
+      {
+        id: "maplibre",
+        category: "dev",
+        name: "MapLibre GL JS",
+        en: "开源矢量切片地图引擎",
+        url: "https://maplibre.org/",
+        badge: "GL",
+        color: "indigo",
+        desc: "社区主导的开源 WebGL 矢量地图渲染引擎，支持流畅的缩放、倾斜视角与自定义地图样式。",
+        tags: [
+          { text: "开源免费", type: "free" },
+          { text: "矢量切片", type: "pro" }
+        ],
+        keywords: "maplibre mapbox webgis 矢量切片 3d 前端地图"
+      },
+      {
+        id: "cesium",
+        category: "dev",
+        name: "CesiumJS",
+        en: "开源 3D 地球与时空可视化",
+        url: "https://cesium.com/platform/cesiumjs/",
+        badge: "3D",
+        color: "blue",
+        desc: "高性能开源 WebGL 三维地球引擎，支持地形、卫星影像、倾斜摄影 3D Tiles 与时空轨迹可视化。",
+        tags: [
+          { text: "开源免费", type: "free" },
+          { text: "三维地球", type: "pro" }
+        ],
+        keywords: "cesium 3d webgis 倾斜摄影 三维地球 数字孪生 前端"
+      },
+
+      // 5. 学术与资讯
+      {
+        id: "ygxb",
+        category: "learn",
+        name: "遥感学报",
+        en: "中国遥感领域权威期刊",
+        url: "https://www.ygxb.ac.cn/",
+        badge: "遥学",
+        color: "blue",
+        desc: "国内遥感科学顶级学术期刊（官网已迁移至 ygxb.ac.cn），跟踪国产卫星前沿算法与行业应用进展。",
+        tags: [
+          { text: "核心期刊", type: "cn" },
+          { text: "免费阅读", type: "free" }
+        ],
+        keywords: "遥感学报 期刊 论文 学术 国产遥感 前沿"
+      },
+      {
+        id: "chxb",
+        category: "learn",
+        name: "测绘学报",
+        en: "中国测绘学会主办",
+        url: "http://xb.sinomaps.com/",
+        badge: "测学",
+        color: "indigo",
+        desc: "我国测绘科学领域权威核心期刊，涵盖大地测量、摄影测量、遥感解译与地图制图最新研究。",
+        tags: [
+          { text: "核心期刊", type: "cn" },
+          { text: "测绘遥感", type: "" }
+        ],
+        keywords: "测绘学报 期刊 论文 摄影测量 大地测量 学术"
+      },
+      {
+        id: "gis-se",
+        category: "learn",
+        name: "GIS Stack Exchange",
+        en: "全球最活跃 GIS 技术问答",
+        url: "https://gis.stackexchange.com/",
+        badge: "QA",
+        color: "amber",
+        desc: "遇到投影报错、QGIS 操作、GDAL 命令、ArcPy 或遥感处理难题时，在这里几乎都能找到高质量答案。",
+        tags: [
+          { text: "技术问答", type: "pro" },
+          { text: "海量沉淀", type: "" }
+        ],
+        keywords: "gis stackexchange 问答 报错 qgis arcgis python gdal 疑难"
+      },
+      {
+        id: "esri-learn",
+        category: "learn",
+        name: "Esri 中文学习资源",
+        en: "learn.arcgis.com/zh-cn",
+        url: "https://learn.arcgis.com/zh-cn/",
+        badge: "教程",
+        color: "teal",
+        desc: "提供体系化的 GIS 制图、空间分析、影像应用中文微课与实操练习，适合系统入门。",
+        tags: [
+          { text: "中文教程", type: "cn" },
+          { text: "系统入门", type: "" }
+        ],
+        keywords: "esri learn 教程 入门 gis 学习 中文 课程 arcgis"
+      },
+      {
+        id: "3snews",
+        category: "learn",
+        name: "泰伯网",
+        en: "3sNews · 空间信息产业",
+        url: "https://www.3snews.net/",
+        badge: "3S",
+        color: "sky",
+        desc: "关注商业航天、卫星遥感、无人机、高精地图与空间地理信息产业动态与行业报告。",
+        tags: [
+          { text: "行业资讯", type: "cn" },
+          { text: "产业动态", type: "" }
+        ],
+        keywords: "泰伯网 3snews 行业资讯 商业航天 遥感产业 地理信息"
+      },
+      {
+        id: "rsgs",
+        category: "learn",
+        name: "中国遥感卫星地面站",
+        en: "中科院空天院 · 数据共享",
+        url: "https://noda.ac.cn/rsgs/datasharing/aboutEverybody",
+        badge: "地面站",
+        color: "blue",
+        desc: "国家级重大科技基础设施数据共享门户，发布中国区域 Landsat、国产观测卫星等共享数据动态。",
+        tags: [
+          { text: "官方共享", type: "cn" },
+          { text: "国内直连", type: "" }
+        ],
+        keywords: "中国遥感卫星地面站 中科院 空天院 landsat 共享数据 noda"
+      }
+    ];
+
+    // ============================================================
+    // 应用逻辑（搜索、分类、收藏夹、深浅色切换、快捷复制）
+    // ============================================================
+    const STORAGE_FAV_KEY = "wxg_nav_favs_v1";
+    const STORAGE_THEME_KEY = "wxg_nav_theme_v1";
+
+    const state = {
+      category: "all",
+      query: "",
+      favorites: new Set(),
+      theme: "light"
+    };
+
+    // Load saved state safely
+    try {
+      const savedFavs = JSON.parse(localStorage.getItem(STORAGE_FAV_KEY) || "[]");
+      if (Array.isArray(savedFavs)) state.favorites = new Set(savedFavs);
+    } catch (_) {}
+
+    try {
+      const savedTheme = localStorage.getItem(STORAGE_THEME_KEY);
+      if (savedTheme === "dark" || savedTheme === "light") {
+        state.theme = savedTheme;
+      } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        state.theme = "dark";
+      }
+    } catch (_) {}
+
+    const els = {
+      html: document.documentElement,
+      categoryTabs: document.getElementById("categoryTabs"),
+      resultCount: document.getElementById("resultCount"),
+      directoryRoot: document.getElementById("directoryRoot"),
+      guideSection: document.getElementById("guideSection"),
+      emptyState: document.getElementById("emptyState"),
+      emptyTitle: document.getElementById("emptyTitle"),
+      emptyDesc: document.getElementById("emptyDesc"),
+      resetFilterBtn: document.getElementById("resetFilterBtn"),
+      searchInput: document.getElementById("searchInput"),
+      searchClear: document.getElementById("searchClear"),
+      favQuickBtn: document.getElementById("favQuickBtn"),
+      themeToggle: document.getElementById("themeToggle"),
+      themeLabel: document.getElementById("themeLabel"),
+      currentYear: document.getElementById("currentYear"),
+      toast: document.getElementById("toast"),
+      suggestModal: document.getElementById("suggestModal"),
+      openSuggestBtn: document.getElementById("openSuggestBtn"),
+      closeSuggestBtn: document.getElementById("closeSuggestBtn"),
+      submitSuggestBtn: document.getElementById("submitSuggestBtn"),
+      suggestName: document.getElementById("suggestName"),
+      suggestUrl: document.getElementById("suggestUrl"),
+      suggestReason: document.getElementById("suggestReason")
+    };
+
+    let toastTimer = null;
+    function showToast(msg) {
+      els.toast.textContent = msg;
+      els.toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => els.toast.classList.remove("show"), 2200);
+    }
+
+    function applyTheme() {
+      els.html.setAttribute("data-theme", state.theme);
+      const isDark = state.theme === "dark";
+      els.themeLabel.textContent = isDark ? "浅色" : "深色";
+      try {
+        localStorage.setItem(STORAGE_THEME_KEY, state.theme);
+      } catch (_) {}
+    }
+
+    function getDomain(url) {
+      try {
+        return new URL(url).hostname.replace(/^www\./, "");
+      } catch (_) {
+        return url;
+      }
+    }
+
+    function saveFavorites() {
+      try {
+        localStorage.setItem(STORAGE_FAV_KEY, JSON.stringify([...state.favorites]));
+      } catch (_) {}
+    }
+
+    function matchesQuery(site, q) {
+      if (!q) return true;
+      const haystack = [
+        site.name,
+        site.en,
+        site.desc,
+        site.url,
+        site.keywords,
+        ...site.tags.map(t => t.text)
+      ].join(" ").toLowerCase();
+      const tokens = q.toLowerCase().split(/\s+/).filter(Boolean);
+      return tokens.every(token => haystack.includes(token));
+    }
+
+    function getFilteredSites() {
+      return SITES.filter(site => {
+        if (state.category === "fav") {
+          if (!state.favorites.has(site.id)) return false;
+        } else if (state.category !== "all") {
+          if (site.category !== state.category) return false;
+        }
+        return matchesQuery(site, state.query);
+      });
+    }
+
+    function renderTabs() {
+      const counts = {
+        all: SITES.length,
+        fav: SITES.filter(s => state.favorites.has(s.id)).length
+      };
+      for (const cat of CATEGORIES) {
+        if (cat.id !== "all" && cat.id !== "fav") {
+          counts[cat.id] = SITES.filter(s => s.category === cat.id).length;
+        }
+      }
+
+      els.categoryTabs.innerHTML = CATEGORIES.map(cat => {
+        const active = state.category === cat.id ? "active" : "";
+        return `
+          <button class="tab-btn ${active}" type="button" role="tab" aria-selected="${state.category === cat.id}" data-cat="${cat.id}">
+            <span>${cat.name}</span>
+            <span class="tab-count">${counts[cat.id] ?? 0}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderCard(site) {
+      const isFav = state.favorites.has(site.id);
+      const avatarStyles = {
+        blue: "background: var(--brand-soft); color: var(--brand);",
+        teal: "background: var(--brand-teal-soft); color: var(--brand-teal);",
+        indigo: "background: var(--accent-violet-soft); color: var(--accent-violet);",
+        sky: "background: var(--brand-soft); color: var(--brand);",
+        amber: "background: var(--accent-amber-soft); color: var(--accent-amber);"
+      };
+      const tagsHtml = site.tags.map(t => `<span class="tag ${t.type}">${t.text}</span>`).join("");
+
+      return `
+        <article class="site-card">
+          <div class="card-top">
+            <div class="site-avatar" style="${avatarStyles[site.color] || avatarStyles.blue}">${site.badge}</div>
+            <div class="site-headings">
+              <div class="site-name-row">
+                <a class="site-name" href="${site.url}" target="_blank" rel="noopener noreferrer">${site.name}</a>
+              </div>
+              <div class="site-en">${site.en}</div>
+            </div>
+            <button
+              class="star-btn ${isFav ? "starred" : ""}"
+              type="button"
+              data-fav="${site.id}"
+              title="${isFav ? "取消收藏" : "加入我的常用"}"
+              aria-label="${isFav ? "取消收藏" : "加入我的常用"}"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="${isFav ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.9">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+            </button>
+          </div>
+          <p class="site-desc">${site.desc}</p>
+          <div class="site-tags">${tagsHtml}</div>
+          <div class="card-foot">
+            <span class="site-domain" title="${site.url}">${getDomain(site.url)}</span>
+            <div class="card-actions">
+              <button class="icon-btn" type="button" data-copy="${site.url}" title="复制网址">复制</button>
+              <a class="open-link" href="${site.url}" target="_blank" rel="noopener noreferrer" title="在新标签页打开">访问 ↗</a>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderDirectory() {
+      const filtered = getFilteredSites();
+      const currentCat = CATEGORIES.find(c => c.id === state.category);
+
+      els.resultCount.textContent = `共收录 ${filtered.length} 个优质资源`;
+      els.guideSection.style.display = (state.category === "all" && !state.query.trim()) ? "block" : "none";
+      els.searchClear.classList.toggle("visible", state.query.length > 0);
+
+      if (filtered.length === 0) {
+        els.directoryRoot.innerHTML = "";
+        els.emptyState.classList.add("visible");
+        if (state.category === "fav" && !state.query.trim()) {
+          els.emptyTitle.textContent = "你还没有收藏常用站点";
+          els.emptyDesc.textContent = "浏览资源列表时，点击卡片右上角的星标 ☆，即可将高频网站固定在这里。";
+        } else {
+          els.emptyTitle.textContent = `未找到与「${state.query}」匹配的资源`;
+          els.emptyDesc.textContent = "试试搜索「免费」「Landsat」「QGIS」「标准地图」「DEM」或「边界」等关键词。";
+        }
+        return;
+      }
+
+      els.emptyState.classList.remove("visible");
+
+      // 当处于“全部资源”且没有搜索词时，按分组美观展示
+      if (state.category === "all" && !state.query.trim()) {
+        const groupCats = CATEGORIES.filter(c => !["all", "fav"].includes(c.id));
+        els.directoryRoot.innerHTML = groupCats.map(cat => {
+          const items = filtered.filter(s => s.category === cat.id);
+          if (!items.length) return "";
+          return `
+            <section id="cat-${cat.id}">
+              <div class="section-head">
+                <h2 class="section-title"><span class="section-dot"></span>${cat.name}</h2>
+                <span class="section-note">${cat.note} · ${items.length} 项</span>
+              </div>
+              <div class="cards-grid">
+                ${items.map(renderCard).join("")}
+              </div>
+            </section>
+          `;
+        }).join("");
+      } else {
+        const heading = state.query.trim()
+          ? `「${state.query.trim()}」的搜索结果`
+          : currentCat.name;
+        const note = state.query.trim()
+          ? `在${currentCat.name}中检索到 ${filtered.length} 项`
+          : currentCat.note;
+        els.directoryRoot.innerHTML = `
+          <section>
+            <div class="section-head">
+              <h2 class="section-title"><span class="section-dot"></span>${heading}</h2>
+              <span class="section-note">${note}</span>
+            </div>
+            <div class="cards-grid">
+              ${filtered.map(renderCard).join("")}
+            </div>
+          </section>
+        `;
+      }
+    }
+
+    function renderAll() {
+      renderTabs();
+      renderDirectory();
+    }
+
+    async function copyText(text) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (_) {}
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    // Events
+    els.categoryTabs.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-cat]");
+      if (!btn) return;
+      state.category = btn.dataset.cat;
+      renderAll();
+    });
+
+    els.searchInput.addEventListener("input", (e) => {
+      state.query = e.target.value;
+      renderDirectory();
+    });
+
+    els.searchClear.addEventListener("click", () => {
+      state.query = "";
+      els.searchInput.value = "";
+      renderDirectory();
+      els.searchInput.focus();
+    });
+
+    document.querySelectorAll(".kw-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        const kw = chip.dataset.kw || "";
+        state.category = "all";
+        state.query = kw;
+        els.searchInput.value = kw;
+        renderAll();
+      });
+    });
+
+    els.resetFilterBtn.addEventListener("click", () => {
+      state.category = "all";
+      state.query = "";
+      els.searchInput.value = "";
+      renderAll();
+    });
+
+    els.favQuickBtn.addEventListener("click", () => {
+      state.category = state.category === "fav" ? "all" : "fav";
+      renderAll();
+      window.scrollTo({ top: document.querySelector(".nav-bar").offsetTop, behavior: "smooth" });
+    });
+
+    els.directoryRoot.addEventListener("click", async (e) => {
+      const favBtn = e.target.closest("[data-fav]");
+      if (favBtn) {
+        const id = favBtn.dataset.fav;
+        const site = SITES.find(s => s.id === id);
+        if (state.favorites.has(id)) {
+          state.favorites.delete(id);
+          showToast(`已取消收藏「${site ? site.name : ""}」`);
+        } else {
+          state.favorites.add(id);
+          showToast(`已加入常用：「${site ? site.name : ""}」`);
+        }
+        saveFavorites();
+        renderAll();
+        return;
+      }
+
+      const copyBtn = e.target.closest("[data-copy]");
+      if (copyBtn) {
+        const ok = await copyText(copyBtn.dataset.copy);
+        showToast(ok ? "网址已复制到剪贴板" : "复制失败，请手动复制");
+      }
+    });
+
+    els.themeToggle.addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      applyTheme();
+    });
+
+    // Keyboard shortcut: '/' to focus search, 'Esc' to clear or close modal
+    document.addEventListener("keydown", (e) => {
+      const tag = document.activeElement && document.activeElement.tagName;
+      const inInput = tag === "INPUT" || tag === "TEXTAREA";
+      if (e.key === "/" && !inInput) {
+        e.preventDefault();
+        els.searchInput.focus();
+      } else if (e.key === "Escape") {
+        if (els.suggestModal.classList.contains("open")) {
+          els.suggestModal.classList.remove("open");
+        } else if (state.query) {
+          state.query = "";
+          els.searchInput.value = "";
+          renderDirectory();
+        }
+      }
+    });
+
+    // Suggest modal
+    els.openSuggestBtn.addEventListener("click", () => {
+      els.suggestModal.classList.add("open");
+      els.suggestName.focus();
+    });
+
+    els.closeSuggestBtn.addEventListener("click", () => {
+      els.suggestModal.classList.remove("open");
+    });
+
+    els.suggestModal.addEventListener("click", (e) => {
+      if (e.target === els.suggestModal) {
+        els.suggestModal.classList.remove("open");
+      }
+    });
+
+    els.submitSuggestBtn.addEventListener("click", async () => {
+      const name = els.suggestName.value.trim();
+      const url = els.suggestUrl.value.trim();
+      const reason = els.suggestReason.value.trim();
+      if (!name || !url) {
+        showToast("请至少填写站点名称和网址");
+        return;
+      }
+      const summary = `【卫星遥感导航站推荐】\n名称：${name}\n网址：${url}\n理由：${reason || "未填写"}`;
+      const ok = await copyText(summary);
+      if (ok) {
+        showToast("推荐内容已复制，可直接粘贴发送给站长");
+        els.suggestName.value = "";
+        els.suggestUrl.value = "";
+        els.suggestReason.value = "";
+        els.suggestModal.classList.remove("open");
+      } else {
+        showToast("复制失败，请手动记录");
+      }
+    });
+
+    // Init
+    els.currentYear.textContent = new Date().getFullYear();
+    applyTheme();
+    renderAll();
+  </script>
+</body>
+</html>
